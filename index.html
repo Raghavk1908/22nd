@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Official 22nd December Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="brand-pill">
+      <span class="seal-dot"></span>
+      <span>22nd December Edition</span>
+    </div>
+    <nav class="chapter-dots" aria-label="Chapters">
+      <button class="dot active" data-page="1" type="button">I</button>
+      <button class="dot" data-page="2" type="button">II</button>
+      <button class="dot" data-page="3" type="button">III</button>
+      <button class="dot" data-page="4" type="button">IV</button>
+      <button class="dot" data-page="5" type="button">V</button>
+      <button class="dot" data-page="6" type="button">VI</button>
+    </nav>
+    <button id="audioToggle" class="audio-btn" type="button">Sound: ON</button>
+  </header>
+
+  <!-- Exact GitHub case-sensitive audio slots -->
+  <audio id="page1Song" src="Special.mp3" preload="metadata" loop></audio>
+  <audio id="page2Song" src="khaab.mp3" preload="metadata" loop></audio>
+  <audio id="page3Song" src="Tere%20bina%20na.mp3" preload="metadata" loop></audio>
+  <audio id="mickeySorryVoice" src="Tu.mp3" preload="metadata" loop></audio>
+  <audio id="page4Song" src="deewana.mp3" preload="metadata" loop></audio>
+  <audio id="page5Song" src="Hanji.mp3" preload="metadata" loop></audio>
+  <audio id="page6Song" src="Realtion.mp3" preload="metadata" loop></audio>
+
+  <!-- Reusable SVG Characters & Props -->
+  <svg id="spriteDefs" aria-hidden="true" style="display:none">
+    <symbol id="mickeyHappy" viewBox="0 0 140 145">
+      <circle cx="40" cy="30" r="22" fill="#F6EBD7" stroke="#D4AF37" stroke-width="3"/>
+      <circle cx="100" cy="30" r="22" fill="#F6EBD7" stroke="#D4AF37" stroke-width="3"/>
+      <circle cx="70" cy="66" r="32" fill="#F6EBD7" stroke="#D4AF37" stroke-width="3"/>
+      <ellipse cx="59" cy="60" rx="5" ry="8.5" fill="#1A120E"/>
+      <ellipse cx="81" cy="60" rx="5" ry="8.5" fill="#1A120E"/>
+      <circle cx="60.5" cy="57" r="1.8" fill="#FFF8EC"/>
+      <circle cx="82.5" cy="57" r="1.8" fill="#FFF8EC"/>
+      <ellipse cx="70" cy="70" rx="5.5" ry="3.8" fill="#1A120E"/>
+      <path d="M56 77 Q70 90 84 77" stroke="#1A120E" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+      <polygon points="70,93 56,104 70,99 84,104" fill="#D4AF37"/>
+      <path d="M40 102 Q70 128 100 102" fill="#5E191E" stroke="#D4AF37" stroke-width="3"/>
+      <path d="M40 108 Q20 122 16 135" stroke="#F6EBD7" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+      <path d="M100 108 Q120 122 124 135" stroke="#F6EBD7" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+    </symbol>
+
+    <symbol id="minnieHappy" viewBox="0 0 140 145">
+      <use href="#mickeyHappy"/>
+      <circle cx="52" cy="18" r="11" fill="#D4AF37"/>
+      <circle cx="88" cy="18" r="11" fill="#D4AF37"/>
+      <circle cx="70" cy="18" r="7" fill="#5E191E" stroke="#D4AF37" stroke-width="2"/>
+    </symbol>
+
+    <symbol id="doodleHappy" viewBox="0 0 140 145">
+      <ellipse cx="32" cy="58" rx="16" ry="32" fill="#F6EBD7" stroke="#D4AF37" stroke-width="3"/>
+      <ellipse cx="108" cy="58" rx="16" ry="32" fill="#F6EBD7" stroke="#D4AF37" stroke-width="3"/>
+      <circle cx="70" cy="68" r="32" fill="#F6EBD7" stroke="#D4AF37" stroke-width="3"/>
+      <circle cx="59" cy="62" r="5" fill="#1A120E"/>
+      <circle cx="81" cy="62" r="5" fill="#1A120E"/>
+      <ellipse cx="70" cy="74" rx="7" ry="5" fill="#5E191E"/>
+      <path d="M56 84 Q70 96 84 84" stroke="#1A120E" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+      <path d="M40 104 Q70 130 100 104" fill="#0F3B43" stroke="#D4AF37" stroke-width="3"/>
+    </symbol>
+
+    <symbol id="donaldSil" viewBox="0 0 120 120">
+      <circle cx="60" cy="58" r="30" fill="#F6EBD7" stroke="#D4AF37" stroke-width="2.5"/>
+      <path d="M44 74 Q60 88 78 74 L68 64 L52 64 Z" fill="#D4AF37"/>
+      <circle cx="50" cy="52" r="4" fill="#1A120E"/>
+      <circle cx="70" cy="52" r="4" fill="#1A120E"/>
+      <path d="M35 88 L85 88 L76 110 L44 110 Z" fill="#0F3B43" stroke="#D4AF37" stroke-width="2"/>
+    </symbol>
+
+    <symbol id="goofySil" viewBox="0 0 120 120">
+      <polygon points="40,34 80,34 72,14 48,14" fill="#5E191E" stroke="#D4AF37" stroke-width="2.5"/>
+      <ellipse cx="60" cy="60" r="24" ry="30" fill="#F6EBD7" stroke="#D4AF37" stroke-width="2.5"/>
+      <circle cx="52" cy="52" r="4" fill="#1A120E"/>
+      <circle cx="68" cy="52" r="4" fill="#1A120E"/>
+      <path d="M46 72 Q60 86 74 72" stroke="#1A120E" stroke-width="2.5" fill="none"/>
+    </symbol>
+
+    <symbol id="daisySil" viewBox="0 0 120 120">
+      <circle cx="60" cy="58" r="28" fill="#F6EBD7" stroke="#D4AF37" stroke-width="2.5"/>
+      <circle cx="60" cy="24" r="10" fill="#D4AF37"/>
+      <circle cx="50" cy="52" r="4" fill="#1A120E"/>
+      <circle cx="70" cy="52" r="4" fill="#1A120E"/>
+      <path d="M38 90 Q60 112 82 90 Z" fill="#5E191E" stroke="#D4AF37" stroke-width="2"/>
+    </symbol>
+
+    <symbol id="plutoSil" viewBox="0 0 120 120">
+      <ellipse cx="32" cy="62" rx="13" ry="26" fill="#F6EBD7" stroke="#D4AF37" stroke-width="2.5"/>
+      <ellipse cx="88" cy="62" rx="13" ry="26" fill="#F6EBD7" stroke="#D4AF37" stroke-width="2.5"/>
+      <circle cx="60" cy="64" r="27" fill="#F6EBD7" stroke="#D4AF37" stroke-width="2.5"/>
+      <circle cx="52" cy="58" r="4" fill="#1A120E"/>
+      <circle cx="68" cy="58" r="4" fill="#1A120E"/>
+      <ellipse cx="60" cy="74" rx="8" ry="5" fill="#1A120E"/>
+    </symbol>
+
+    <symbol id="bouquetSvg" viewBox="0 0 140 140">
+      <polygon points="44,72 96,72 70,132" fill="#5E191E" stroke="#D4AF37" stroke-width="3"/>
+      <circle cx="48" cy="62" r="20" fill="#7a1c24" stroke="#D4AF37" stroke-width="2"/>
+      <circle cx="92" cy="62" r="20" fill="#e5989b" stroke="#D4AF37" stroke-width="2"/>
+      <circle cx="70" cy="46" r="22" fill="#F6EBD7" stroke="#D4AF37" stroke-width="2"/>
+      <circle cx="70" cy="70" r="18" fill="#f4a261" stroke="#D4AF37" stroke-width="2"/>
+      <path d="M54 88 Q70 98 86 88" stroke="#D4AF37" stroke-width="5" fill="none"/>
+    </symbol>
+
+    <symbol id="vanillaCakeSvg" viewBox="0 0 200 130">
+      <rect x="24" y="68" width="152" height="44" rx="12" fill="#F6EBD7" stroke="#D4AF37" stroke-width="3"/>
+      <rect x="44" y="38" width="112" height="32" rx="10" fill="#fff8ec" stroke="#D4AF37" stroke-width="3"/>
+      <rect x="66" y="22" width="8" height="16" rx="3" fill="#D4AF37"/>
+      <rect x="96" y="18" width="8" height="20" rx="3" fill="#D4AF37"/>
+      <rect x="126" y="22" width="8" height="16" rx="3" fill="#D4AF37"/>
+      <circle class="flame" cx="70" cy="15" r="5" fill="#ffd166"/>
+      <circle class="flame" cx="100" cy="11" r="5.5" fill="#ffd166"/>
+      <circle class="flame" cx="130" cy="15" r="5" fill="#ffd166"/>
+    </symbol>
+  </svg>
+
+  <main class="stage">
+    <!-- PAGE 1 -->
+    <section class="page active" id="page1" data-chapter="1">
+      <div class="curtain-stage" id="curtainStage">
+        <div class="valance">ROYAL 22ND THEATRE</div>
+        <div class="curtain left"><span class="tassel"></span></div>
+        <div class="curtain right"><span class="tassel"></span></div>
+        <div class="curtain-prompt" id="curtainPrompt">
+          <p class="eyebrow">Royal Vintage Theatre</p>
+          <button class="cord-pull" id="openCurtainBtn" type="button">Tap anywhere — Mickey bows &amp; opens the curtain</button>
+        </div>
+        <div class="actor p1-mickey" aria-hidden="true">
+          <svg viewBox="0 0 140 145" class="char-svg"><use href="#mickeyHappy"/></svg>
+        </div>
+      </div>
+
+      <div class="royal-card" id="p1Reveal" hidden>
+        <p class="eyebrow">Royal Vintage Theatre</p>
+        <h1 class="script-title">Happy Birthday to You</h1>
+        <div class="badge">The Official 22nd December Edition</div>
+        <p class="note-copy">
+          To the sweetest, most sundar girl who casually joked about making the 22nd of every month her birthday — and to the one who took it to heart. Anyone lucky enough to have you in their life gets festivals on ordinary days.
+        </p>
+        <div class="actions">
+          <button class="gold-btn" data-go="2" type="button">Step Into Your Royal Chapter →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2 -->
+    <section class="page" id="page2" data-chapter="2">
+      <div class="royal-card">
+        <p class="eyebrow">Chapter II · Thank You Note</p>
+        <h2 class="heading">For Everything You Are</h2>
+
+        <div class="runner-track">
+          <div class="runner-right-left" id="p2Runner" aria-hidden="true">
+            <svg viewBox="0 0 140 145" class="char-svg"><use href="#mickeyHappy"/></svg>
+            <svg viewBox="0 0 140 140" class="prop-svg"><use href="#bouquetSvg"/></svg>
+          </div>
+          <button class="bouquet-stage" id="bouquetBtn" type="button">
+            <strong>Tap Bouquet for Shimmer</strong>
+            <span>"This is for you — who always makes my day with her smile."</span>
+          </button>
+        </div>
+
+        <div class="chip-grid">
+          <button class="chip-tab active" data-chip="Everyone says they're busy; you actually make time feel effortless." type="button">Your Time</button>
+          <button class="chip-tab" data-chip="With you, even silence stops feeling awkward and starts feeling like peace." type="button">Your Calm</button>
+          <button class="chip-tab" data-chip="Honestly, it's unfair how quickly one smile fixes my entire mood." type="button">Your Smile</button>
+        </div>
+        <p class="chip-output" id="chipOutput">Everyone says they're busy; you actually make time feel effortless.</p>
+
+        <p class="note-copy">
+          Thank you for coming into my life and showing me the actual meaning of living — that life isn't just about heavy days; it has soft, beautiful things waiting to be felt. Wishing you the best always, and I'm glad I stay biased toward your smile.
+        </p>
+
+        <button class="seal-btn" id="secretLineBtn" type="button">Wax Seal: Read Secret Line</button>
+        <p class="secret-line" id="secretLine" hidden>Also, fair warning: I'm keeping that smile in my permanent favorites. — Official 22nd Registry</p>
+
+        <div class="actions split">
+          <button class="ghost-btn" data-go="1" type="button">← Back to Page 1</button>
+          <button class="gold-btn" data-go="3" type="button">Next Chapter →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: Sad Mickey ONLY here -->
+    <section class="page" id="page3" data-chapter="3">
+      <div class="royal-card">
+        <p class="eyebrow">Chapter III · Royal Sorry Gazette</p>
+        <h2 class="heading">Uthak-Baithak Apology</h2>
+
+        <div class="sorry-stage squatting" id="sorryStage">
+          <div class="actor squat-anim" aria-hidden="true">
+            <svg viewBox="0 0 150 155" class="char-svg">
+              <circle cx="42" cy="30" r="21" fill="#F6EBD7" stroke="#D4AF37" stroke-width="3"/>
+              <circle cx="104" cy="30" r="21" fill="#F6EBD7" stroke="#D4AF37" stroke-width="3"/>
+              <circle cx="73" cy="68" r="30" fill="#F6EBD7" stroke="#D4AF37" stroke-width="3"/>
+              <path d="M53 50 L64 55" stroke="#1A120E" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M93 50 L82 55" stroke="#1A120E" stroke-width="2.5" stroke-linecap="round"/>
+              <ellipse cx="61" cy="63" rx="5" ry="7.5" fill="#1A120E"/>
+              <ellipse cx="85" cy="63" rx="5" ry="7.5" fill="#1A120E"/>
+              <ellipse cx="73" cy="73" rx="5.5" ry="3.5" fill="#1A120E"/>
+              <path d="M60 88 Q73 78 86 88" stroke="#1A120E" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <ellipse cx="59" cy="78" rx="3" ry="6" fill="#7dd3fc"/>
+              <ellipse cx="87" cy="78" rx="3" ry="6" fill="#7dd3fc"/>
+              <path d="M44 96 Q38 62 42 42" stroke="#F6EBD7" stroke-width="8" stroke-linecap="round" fill="none"/>
+              <path d="M102 96 Q108 62 104 42" stroke="#F6EBD7" stroke-width="8" stroke-linecap="round" fill="none"/>
+              <path d="M46 112 Q73 136 100 112" fill="#5E191E" stroke="#D4AF37" stroke-width="3"/>
+            </svg>
+          </div>
+          <div class="ear-status" id="sorryStatus">Holding ears &amp; doing uthak-baithak...</div>
+          <button class="envelope-btn" id="envelopeBtn" type="button">💌 Open Wax-Sealed Sorry Letter</button>
+          <div class="letter-box" id="sorryLetter" hidden>
+            Dil se, har us baat ke liye jo aapko hurt kar gayi — main jaanta hoon maine bahut kuch aisa kiya jo bilkul nahi karna chahiye tha. Tah-e-dil se sorry. Jab tak aap maaf nahi kar dete, tab tak main yahan kaan pakad kar uthak-baithak karta rahunga.
+          </div>
+        </div>
+
+        <div class="actions split">
+          <button class="gold-btn" id="forgiveBtn" type="button">I Forgive You</button>
+          <button class="ghost-btn" id="noForgiveBtn" type="button">I'll Not Forgive You</button>
+        </div>
+        <p class="feedback" id="forgiveFeedback"></p>
+
+        <div class="actions split">
+          <button class="ghost-btn" data-go="2" type="button">← Back to Page 2</button>
+          <button class="gold-btn" id="toPage4Btn" data-go="4" type="button" disabled>Next Chapter (Page 4) →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4 -->
+    <section class="page" id="page4" data-chapter="4">
+      <div class="royal-card">
+        <p class="eyebrow">Chapter IV · Cake &amp; Celebration</p>
+        <h2 class="heading">22nd December — Royal Celebration</h2>
+
+        <div class="gang-stage" id="gangStage">
+          <div class="crew-card"><svg viewBox="0 0 140 145"><use href="#mickeyHappy"/></svg><small>Mickey</small></div>
+          <div class="crew-card"><svg viewBox="0 0 140 145"><use href="#minnieHappy"/></svg><small>Minnie</small></div>
+          <div class="crew-card"><svg viewBox="0 0 140 145"><use href="#doodleHappy"/></svg><small>Doodle</small></div>
+          <div class="crew-card"><svg viewBox="0 0 120 120"><use href="#donaldSil"/></svg><small>Donald</small></div>
+          <div class="crew-card"><svg viewBox="0 0 120 120"><use href="#goofySil"/></svg><small>Goofy</small></div>
+          <div class="crew-card"><svg viewBox="0 0 120 120"><use href="#daisySil"/></svg><small>Daisy</small></div>
+          <div class="crew-card"><svg viewBox="0 0 120 120"><use href="#plutoSil"/></svg><small>Pluto</small></div>
+        </div>
+
+        <div class="cake-box">
+          <div class="cake-deliver" id="cakeDeliver">
+            <svg viewBox="0 0 140 145" class="char-svg"><use href="#mickeyHappy"/></svg>
+            <svg viewBox="0 0 200 130" class="cake-svg" id="cakeSvg"><use href="#vanillaCakeSvg"/></svg>
+            <span id="candleState">Candles Glowing</span>
+          </div>
+          <div class="countdown" id="wishCountdown"></div>
+          <div class="actions wrap">
+            <button class="gold-btn" id="wishBtn" type="button">Make a Wish &amp; Blow Candles</button>
+            <button class="ghost-btn" id="champagneBtn" type="button">Shake &amp; Pop Champagne</button>
+            <button class="gold-btn" id="cutCakeBtn" type="button">Cut Cake &amp; Cream Touch</button>
+          </div>
+        </div>
+
+        <p class="note-copy">
+          Har mahine ki 22 tareekh ka apna charm hai, par aaj ka din khaas hai — happy birthday, Pranjal boss. Khush raha karo aap, Shri Ji bless you.
+        </p>
+        <div class="actions split">
+          <button class="ghost-btn" data-go="3" type="button">← Back to Page 3</button>
+          <button class="gold-btn" data-go="5" type="button">Gift Box (Chapter V) →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: Relay with full Reassurance letter -->
+    <section class="page" id="page5" data-chapter="5">
+      <div class="royal-card">
+        <p class="eyebrow">Chapter V · Three Little Surprises</p>
+        <h2 class="heading">Gifts Relay</h2>
+
+        <div class="relay-stage" id="relayStage">
+          <div class="relay-actor active" id="relayMickey">
+            <svg viewBox="0 0 140 145"><use href="#mickeyHappy"/></svg>
+            <small>Mickey</small>
+          </div>
+          <div class="relay-actor hidden-actor" id="relayMinnie">
+            <svg viewBox="0 0 140 145"><use href="#minnieHappy"/></svg>
+            <small>Minnie</small>
+          </div>
+          <div class="relay-actor hidden-actor" id="relayDoodle">
+            <svg viewBox="0 0 140 145"><use href="#doodleHappy"/></svg>
+            <svg viewBox="0 0 140 140" class="mini-bouquet"><use href="#bouquetSvg"/></svg>
+            <small>Doodle + Bouquet</small>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="ghost-btn" id="voiceIntroBtn" type="button">Play Mickey Voiceover</button>
+        </div>
+
+        <div class="gifts-grid">
+          <button class="gift-card" id="gift1Btn" type="button">
+            <strong>Gift I · Reassurance ❤️</strong>
+            <span>Mickey brings Burgundy Box</span>
+          </button>
+          <button class="gift-card locked" id="gift2Btn" type="button" disabled>
+            <strong>Gift II · Sweetness 🍦☕</strong>
+            <span>Mickey calls Minnie</span>
+          </button>
+          <button class="gift-card locked" id="gift3Btn" type="button" disabled>
+            <strong>Gift III · Bouquet</strong>
+            <span>Both call Doodle</span>
+          </button>
+        </div>
+
+        <div class="gift-panel" id="giftPanel" hidden></div>
+
+        <div class="finale-box" id="page5Finale" hidden>
+          <h3>Every 22nd, same boss, same promise. ❤️</h3>
+          <p>Some dates become special because of the people attached to them.</p>
+          <button class="gold-btn" data-go="6" type="button">Continue to Our Little Nazar Protection Ritual →</button>
+        </div>
+
+        <div class="actions">
+          <button class="ghost-btn" data-go="4" type="button">← Back to Page 4</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 6: Orbiting Nazar ritual + full Nazar note (no Soft Hug) -->
+    <section class="page" id="page6" data-chapter="6">
+      <div class="royal-card nazar-card">
+        <p class="eyebrow">Chapter VI · Nazar Na Lage</p>
+        <h2 class="heading">Protective Blessing</h2>
+
+        <div class="nazar-orbit-wrap" aria-hidden="true">
+          <div class="orbit-ring" id="orbitRing">
+            <span class="orbit-icon eye-a">🧿</span>
+            <span class="orbit-icon eye-b">🪬</span>
+          </div>
+          <svg viewBox="0 0 140 145" class="char-svg nazar-mickey"><use href="#mickeyHappy"/></svg>
+        </div>
+
+        <button class="envelope-btn" id="nazarEnvelopeBtn" type="button">Break Seal &amp; Read Nazar Note</button>
+        <div class="letter-box" id="nazarLetter" hidden>
+          <p>Ek baat kahun, aapko? I genuinely feel ki hum dono thode blessed hain ki humein ek doosre ki life mein itni achhi jagah mili. Kabhi nok-jhok, kabhi taunts, kabhi unnecessary arguments, kabhi ek doosre ko irritate karna... aur phir bhi somehow ek doosre ki fikr karna.</p>
+          <p>Honestly, aap bhi na, badi ajeeb hain. Kabhi itna tang karti hain ki mann karta hai ki bas ab aur nahi... aur phir wahi aapki ek smile sab kuch bhula deti hai. Jokes apart, I really want ki hum dono ka ye bond hamesha aise hi bana rahe. Chahe kitni bhi misunderstandings ho jaayein, kitne bhi busy days aa jaayein, ya kabhi moods match na karein, bas ek doosre ke liye woh care aur respect kabhi kam na ho.</p>
+          <p>Aap hamesha khush rahein, haste rahein, apne saare dreams achieve karein aur life mein woh sab mile jo aap deserve karti hain. Aur haan, itni sundar hain aap, toh nazar toh lagni hi hai... isliye thodi si extra protection zaroori hai. Waise sirf aapki nahi, hum dono ki nazar utaarni hai. Dono ko kisi ki buri nazar na lage — na hamari bonding ko, na hamari chhoti-chhoti khushiyon ko, aur na hi is pyaare se connection ko.</p>
+          <p>So, madam ji, Mickey 🧿 aur 🪬 ghuma kar ab dono ki nazar utaar raha hai — extra wali bhi. Ab kisi ki nazar nahi lagegi, aur May Shree Ji always protect us.</p>
+        </div>
+
+        <div class="actions wrap">
+          <button class="gold-btn" id="nazarRitualBtn" type="button">Start Nazar Utaarna Ritual</button>
+        </div>
+        <p class="feedback" id="nazarStatus"></p>
+        <div class="stamp">THE 22ND DECEMBER EDITION — FOREVER SPECIAL</div>
+        <div class="actions">
+          <button class="ghost-btn" data-go="5" type="button">← Back to Page 5</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="cream-overlay" id="creamOverlay" role="button" tabindex="0">
+    Vanilla-cream touch on screen — tap anywhere to wipe!
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
